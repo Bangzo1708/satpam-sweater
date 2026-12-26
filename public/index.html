@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satpam Sweater — my personal GitHub agent on a Sprite</title>
+<style>
+  /* Deliberately gloriously tacky: this agent is wearing the ugliest sweater
+     at the Hack-mas party and it is NOT sorry. */
+  body {
+    margin: 0; font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+    background:
+      repeating-linear-gradient(45deg, #7a0c0c 0 40px, #0c5a2a 40px 80px, #f4e3b2 80px 92px, #7a0c0c 92px 132px);
+    color: #fff8e7; min-height: 100vh;
+  }
+  .sweater {
+    max-width: 860px; margin: 24px auto; padding: 28px;
+    background: #8f1414; border: 10px dashed #ffd94d; border-radius: 36px;
+    box-shadow: 0 0 0 8px #0c5a2a, 0 18px 50px rgba(0,0,0,.55);
+  }
+  h1 { font-size: 2.6rem; margin: 0 0 4px; text-shadow: 3px 3px 0 #0c5a2a; }
+  .sub { font-size: 1.15rem; color: #ffe9a8; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+  button {
+    font: inherit; font-weight: bold; cursor: pointer; border-radius: 999px;
+    border: 4px dotted #fff; background: #0c5a2a; color: #fff; padding: 12px 22px;
+  }
+  button:hover { background: #ffd94d; color: #7a0c0c; }
+  .card {
+    background: #fff8e7; color: #3a2403; border: 6px ridge #ffd94d;
+    border-radius: 20px; padding: 16px 20px; margin: 14px 0;
+  }
+  .card h2 { margin: 0 0 8px; color: #8f1414; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: .92rem; }
+  .lights { font-size: 1.5rem; letter-spacing: .35rem; text-align: center; }
+  a { color: #0c5a2a; font-weight: bold; }
+  .blink { animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+</style>
+</head>
+<body>
+<div class="sweater">
+  <div class="lights">🔴🟢🟡🔴🟢🟡🔴🟢🟡</div>
+  <h1>🧶 Satpam Sweater</h1>
+  <p class="sub">My personal GitHub agent. It lives on a <b>Fly.io Sprite</b>, wears the
+  ugliest sweater at Hack-mas, and reads my GitHub through a <b>Sprites connector</b> —
+  the GitHub token never enters the Sprite. <span class="blink">✨</span></p>
+
+  <div class="row">
+    <button id="digestBtn">🎄 Ask Satpam for my digest</button>
+    <button id="connectorBtn">🔌 Check my connector</button>
+  </div>
+
+  <div class="card" id="out">
+    <h2>Satpam says…</h2>
+    <pre id="outText">Press the big green button. I guard your repos, issues and notifications so you can guard the snack table.</pre>
+  </div>
+
+  <p class="sub">Built during Fly.io Hack-mas 2026 (Dec 26 – Jan 1) by bangzo.
+  No tokens were harmed — or even seen — by this Sprite.</p>
+  <div class="lights">🟡🟢🔴🟡🟢🔴🟡🟢🔴</div>
+</div>
+<script>
+  const out = document.getElementById('outText');
+  async function ask(path) {
+    out.textContent = 'Knitting your digest… 🧶';
+    try {
+      const res = await fetch(path);
+      const data = await res.json();
+      out.textContent = JSON.stringify(data, null, 2);
+    } catch (e) {
+      out.textContent = 'Satpam tripped on tinsel: ' + e.message;
+    }
+  }
+  document.getElementById('digestBtn').onclick = () => ask('/api/digest');
+  document.getElementById('connectorBtn').onclick = () => ask('/api/connector');
+</script>
+</body>
+</html>
